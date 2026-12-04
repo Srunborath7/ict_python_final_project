@@ -19,6 +19,12 @@ QLabel#title {
     font-weight: bold;
     color: #2563eb;
 }
+
+QLabel#welcome_label {
+    font-size: 16px;
+    font-weight: bold;
+    color: #2563eb;
+}
 QLabel#welcome_label{
     font-size: 20px;
     font-weight: bold;

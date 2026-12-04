@@ -1,3 +1,4 @@
+import os
 from PyQt6.QtWidgets import (
     QWidget,
     QLabel,
@@ -7,6 +8,7 @@ from PyQt6.QtWidgets import (
     QMessageBox,
     QHBoxLayout
 )
+from PyQt6.QtGui import QPixmap
 from PyQt6.QtCore import Qt
 
 from controllers.auth_controller import AuthController
@@ -16,10 +18,15 @@ class Register(QWidget):
         super().__init__()
         
         self.setWindowTitle("Register Form")
-        self.setFixedSize(350, 400)
+        self.setFixedSize(400, 550)
         self.create_ui()
 
     def create_ui(self):
+
+        logo_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "logo.jpg")
+        logo_label = QLabel()
+        logo_label.setPixmap(QPixmap(logo_path).scaled(80, 80, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation))
+        logo_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
         # Title
         title = QLabel("Register")
@@ -81,6 +88,7 @@ class Register(QWidget):
         layout.setSpacing(15)
         layout.setContentsMargins(30, 30, 30, 30)
 
+        layout.addWidget(logo_label)
         layout.addWidget(title)
         layout.addLayout(username_layout)
         layout.addLayout(email_layout)

@@ -1,3 +1,4 @@
+import os
 from PyQt6.QtWidgets import (
     QWidget,
     QLabel,
@@ -5,7 +6,10 @@ from PyQt6.QtWidgets import (
     QHBoxLayout,
     QVBoxLayout,
     QStackedWidget,
+    QMessageBox,
 )
+from PyQt6.QtGui import QPixmap
+from PyQt6.QtCore import Qt
 
 from view.category import Category
 from view.product import Product
@@ -20,14 +24,20 @@ class Dashboard(QWidget):
         self.create_ui()
 
     def create_ui(self):
-        # Top bar: welcome + page switch buttons + logout
+     
+        logo_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "logo.jpg")
+        logo_label = QLabel()
+        logo_label.setPixmap(QPixmap(logo_path).scaled(36, 36, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation))
         welcome_label = QLabel(f"Welcome, {self.username}")
+        welcome_label.setObjectName("welcome_label")
 
         btn_product = QPushButton("Product")
         btn_category = QPushButton("Category")
         btn_logout = QPushButton("Logout")
 
         nav_layout = QHBoxLayout()
+        nav_layout.setSpacing(10)
+        nav_layout.addWidget(logo_label)
         nav_layout.addWidget(welcome_label)
         nav_layout.addStretch()
         nav_layout.addWidget(btn_product)
@@ -64,8 +74,15 @@ class Dashboard(QWidget):
         self.stack.setCurrentIndex(1)
 
     def logout(self):
-        from view.login import Login
+        reply = QMessageBox.question(
+            self,
+            "Confirm Logout",
+            "Are you sure you want to logout?",
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+        )
+        if reply == QMessageBox.StandardButton.Yes:
+            from view.login import Login
 
-        self.login_window = Login()
-        self.login_window.show()
-        self.close()
+            self.login_window = Login()
+            self.login_window.show()
+            self.close()

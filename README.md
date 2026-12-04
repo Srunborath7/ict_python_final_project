@@ -7,16 +7,17 @@ A desktop **Product & Category Management** application built with **PyQt6** and
 - **Authentication**
   - Login with email and password (`AuthController.login`)
   - Register new users with validation (`AuthController.register`)
+  - App logo (`assets/logo.jpg`) displayed on Login and Register forms
   - Default user seeded on first run:
     - **Email:** `admin@gmail.com`
     - **Password:** `123456`
 - **Dashboard**
-  - Top navigation bar to switch between **Product** and **Category** pages, plus **Logout**
+  - Top bar with app icon, styled `Welcome, <username>` label, **Product** / **Category** page switching, and **Logout** with confirmation dialog
 - **Category Management (CRUD)**
-  - Add, update, delete, and list categories
+  - Add, update, delete (with confirmation dialog), and list categories
 - **Product Management (CRUD)**
-  - Add, update, delete, and list products (`Name`, `Category`, `Price`, `Qty`)
-  - Category dropdown populated from saved categories
+  - Add, update, delete (with confirmation dialog), and list products (`Name`, `Category`, `Price`, `Qty`)
+  - Category dropdown (`Select category` placeholder) populated from saved categories
 
 ## Project Structure
 
@@ -24,6 +25,7 @@ A desktop **Product & Category Management** application built with **PyQt6** and
 python_final_project/
 ├── assets/
 │   ├── __init__.py
+│   ├── logo.jpg                # App logo icon
 │   └── style.py                # Shared PyQt6 stylesheet (APP_STYLE)
 ├── connection/
 │   └── connection.py           # SQLite connection helper (get_connection)
@@ -43,6 +45,7 @@ python_final_project/
 │   ├── login.py                # Login UI
 │   ├── product.py              # Product UI
 │   └── register.py             # Register UI
+├── .gitignore                  # Ignores __pycache__ and *.py[cod]
 └── main.py                     # Application entry point
 ```
 

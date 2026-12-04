@@ -112,6 +112,19 @@ class Category(QWidget):
             QMessageBox.warning(self, "Error", result["message"])
 
     def delete_category(self):
+        if not self.selected_id:
+            QMessageBox.warning(self, "Error", "Please select a category!")
+            return
+
+        reply = QMessageBox.question(
+            self,
+            "Confirm Delete",
+            "Are you sure you want to delete this category?",
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+        )
+        if reply != QMessageBox.StandardButton.Yes:
+            return
+
         result = self.controller.delete(self.selected_id)
         if result["success"]:
             QMessageBox.information(self, "Success", result["message"])
