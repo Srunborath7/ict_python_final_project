@@ -13,6 +13,7 @@ A desktop **Product & Category Management** application built with **PyQt6** and
     - **Password:** `123456`
 - **Dashboard**
   - Top bar with app icon, styled `Welcome, <username>` label, **Product** / **Category** page switching, and **Logout** with confirmation dialog
+  - Live summary report cards: **Total Products**, **Total Categories**, **Total Stock Qty**, and **Total Stock Value**
 - **Category Management (CRUD)**
   - Add, update, delete (with confirmation dialog), and list categories
 - **Product Management (CRUD)**

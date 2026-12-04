@@ -50,22 +50,10 @@ class Dashboard(QWidget):
         return card, value
 
     def create_ui(self):
-        # Top bar: icon + welcome + page switch buttons + logout
-        logo_path = os.path.join(
-            os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-            "assets",
-            "logo.jpg",
-        )
-        logo_label = QLabel()
-        logo_label.setPixmap(
-            QPixmap(logo_path).scaled(
-                36,
-                36,
-                Qt.AspectRatioMode.KeepAspectRatio,
-                Qt.TransformationMode.SmoothTransformation,
-            )
-        )
 
+        logo_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "logo.jpg")
+        logo_label = QLabel()
+        logo_label.setPixmap(QPixmap(logo_path).scaled(36, 36, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation))
         welcome_label = QLabel(f"Welcome, {self.username}")
         welcome_label.setObjectName("welcome_label")
 
