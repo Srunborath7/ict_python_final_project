@@ -17,10 +17,11 @@ from controllers.product_controller import ProductController
 
 
 class Product(QWidget):
-    def __init__(self):
+    def __init__(self, on_change=None):
         super().__init__()
         self.controller = ProductController()
         self.category_controller = CategoryController()
+        self.on_change = on_change
         self.selected_id = None
         self.setWindowTitle("Product Management")
         self.create_ui()
@@ -153,6 +154,8 @@ class Product(QWidget):
             QMessageBox.information(self, "Success", result["message"])
             self.clear_form()
             self.load_products()
+            if self.on_change:
+                self.on_change()
         else:
             QMessageBox.warning(self, "Error", result["message"])
 
@@ -167,6 +170,8 @@ class Product(QWidget):
             QMessageBox.information(self, "Success", result["message"])
             self.clear_form()
             self.load_products()
+            if self.on_change:
+                self.on_change()
         else:
             QMessageBox.warning(self, "Error", result["message"])
 
@@ -189,5 +194,7 @@ class Product(QWidget):
             QMessageBox.information(self, "Success", result["message"])
             self.clear_form()
             self.load_products()
+            if self.on_change:
+                self.on_change()
         else:
             QMessageBox.warning(self, "Error", result["message"])

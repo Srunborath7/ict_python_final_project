@@ -25,6 +25,25 @@ QLabel#welcome_label {
     font-weight: bold;
     color: #2563eb;
 }
+
+QFrame#summary_card {
+    background-color: white;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+}
+
+QLabel#card_title {
+    background-color: transparent;
+    color: #6b7280;
+    font-size: 13px;
+}
+
+QLabel#card_value {
+    background-color: transparent;
+    color: #2563eb;
+    font-size: 22px;
+    font-weight: bold;
+}
 QLabel#welcome_label{
     font-size: 20px;
     font-weight: bold;

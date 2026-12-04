@@ -60,3 +60,15 @@ class CategoryController:
         conn.commit()
         conn.close()
         return {"success": True, "message": "Category deleted successfully!", "data": None}
+
+    def get_summary(self):
+        conn = get_connection()
+        cursor = conn.cursor()
+        cursor.execute("SELECT COUNT(*) FROM categories")
+        total_categories = cursor.fetchone()[0]
+        conn.close()
+        return {
+            "success": True,
+            "message": "Category summary loaded.",
+            "data": {"total_categories": total_categories},
+        }

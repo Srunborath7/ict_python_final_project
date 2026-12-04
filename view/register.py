@@ -12,6 +12,7 @@ from PyQt6.QtGui import QPixmap
 from PyQt6.QtCore import Qt
 
 from controllers.auth_controller import AuthController
+import view.login
 
 class Register(QWidget):
     def __init__(self):
@@ -114,8 +115,6 @@ class Register(QWidget):
             QMessageBox.warning(self, "Error", result["message"])
 
     def open_login(self):
-        from view.login import Login
-
-        self.login_window = Login()
+        self.login_window = view.login.Login()
         self.login_window.show()
         self.close()

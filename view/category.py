@@ -15,9 +15,10 @@ from controllers.category_controller import CategoryController
 
 
 class Category(QWidget):
-    def __init__(self):
+    def __init__(self, on_change=None):
         super().__init__()
         self.controller = CategoryController()
+        self.on_change = on_change
         self.selected_id = None
         self.setWindowTitle("Category Management")
         self.create_ui()
@@ -98,6 +99,8 @@ class Category(QWidget):
             QMessageBox.information(self, "Success", result["message"])
             self.clear_form()
             self.load_categories()
+            if self.on_change:
+                self.on_change()
         else:
             QMessageBox.warning(self, "Error", result["message"])
 
@@ -108,6 +111,8 @@ class Category(QWidget):
             QMessageBox.information(self, "Success", result["message"])
             self.clear_form()
             self.load_categories()
+            if self.on_change:
+                self.on_change()
         else:
             QMessageBox.warning(self, "Error", result["message"])
 
@@ -130,5 +135,7 @@ class Category(QWidget):
             QMessageBox.information(self, "Success", result["message"])
             self.clear_form()
             self.load_categories()
+            if self.on_change:
+                self.on_change()
         else:
             QMessageBox.warning(self, "Error", result["message"])

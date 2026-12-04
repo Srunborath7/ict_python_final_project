@@ -64,3 +64,27 @@ class ProductController:
         conn.commit()
         conn.close()
         return {"success": True, "message": "Product deleted successfully!", "data": None}
+
+    def get_summary(self):
+        conn = get_connection()
+        cursor = conn.cursor()
+
+        cursor.execute("SELECT COUNT(*) FROM products")
+        total_products = cursor.fetchone()[0]
+
+        cursor.execute("SELECT SUM(qty) FROM products")
+        total_qty = cursor.fetchone()[0] or 0
+
+        cursor.execute("SELECT SUM(price * qty) FROM products")
+        total_value = cursor.fetchone()[0] or 0
+
+        conn.close()
+        return {
+            "success": True,
+            "message": "Product summary loaded.",
+            "data": {
+                "total_products": total_products,
+                "total_qty": total_qty,
+                "total_value": total_value,
+            },
+        }
